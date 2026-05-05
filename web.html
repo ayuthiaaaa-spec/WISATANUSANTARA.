@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>WisataNusantara — Jelajahi Keindahan Indonesia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;0,700;1,300;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- NAV -->
+<nav id="nav" class="glass">
+  <div class="nlogo" onclick="go('home')"><div class="nlogo-pip"></div>WisataNusantara</div>
+  <ul class="nlinks" id="nlinks">
+    <li><a data-p="home" onclick="go('home')">Beranda</a></li>
+    <li><a data-p="tentang" onclick="go('tentang')">Tentang</a></li>
+    <li><a data-p="destinasi" onclick="go('destinasi')">Destinasi</a></li>
+    <li><a data-p="galeri" onclick="go('galeri')">Galeri</a></li>
+    <li><a data-p="tips" onclick="go('tips')">Tips</a></li>
+  </ul>
+  <div class="nright" id="nright">
+    <button class="nbtn ghost" id="nl" onclick="go('auth')">Masuk</button>
+    <button class="nbtn solid" id="nr" onclick="go('auth','register')">Daftar</button>
+    <div class="nuarea" id="nua">
+      <span class="nuname" id="ngreet"></span>
+      <button class="nbtn solid" onclick="go('member')">Akun</button>
+      <button class="nbtn ghost" onclick="doLogout()">Keluar</button>
+    </div>
+  </div>
+  <div class="ham" onclick="toggleMob()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobm" id="mobm">
+  <a onclick="go('home');toggleMob()">🏠 Beranda</a>
+  <a onclick="go('tentang');toggleMob()">ℹ️ Tentang</a>
+  <a onclick="go('destinasi');toggleMob()">🗺 Destinasi</a>
+  <a onclick="go('galeri');toggleMob()">📸 Galeri</a>
+  <a onclick="go('tips');toggleMob()">💡 Tips</a>
+  <a id="mob-auth" onclick="go('auth');toggleMob()">🔐 Masuk / Daftar</a>
+</div>
+
+<div id="app"></div>
+<div class="lb" id="lb">
+  <button class="lbn lbprev" onclick="lbN(-1)">‹</button>
+  <div class="lb-w">
+    <button class="lb-close" onclick="closeLB()">✕</button>
+    <img class="lb-img" id="lb-img" src="" alt=""/>
+    <div class="lb-info"><h3 id="lb-n"></h3><p id="lb-l"></p></div>
+  </div>
+  <button class="lbn lbnext" onclick="lbN(1)">›</button>
+</div>
+<div class="toast" id="toast"><span id="t-ic">✅</span><span id="t-msg"></span></div>
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
